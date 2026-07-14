@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Policy Management</title>
+
+    <link rel="stylesheet" href="../css/policy.css">
+
+</head>
+
+<body>
+
+<header>
+    <h1>Insurance Policy Management</h1>
+    <div>
+        <button onclick="window.location.href='dashboard.html'"> Dashboard </button>
+        <button onclick="logout()"> Logout </button>
+    </div>
+</header>
+
+
+<div class="container">
+
+    <div class="top-section">
+    <button class="add-btn" onclick="showForm()"> Add Policy </button>
+    </div>
+
+    <div class="form-container" id="policyForm">
+        <h2 id="formTitle"> Add Policy </h2>
+        <input type="hidden" id="policyNumber">
+        <div class="form-group">
+            <label> Policy Name </label>
+            <input type="text" id="policyName" placeholder="Enter Policy Name">
+        </div>
+
+        <div class="form-group">
+            <label> Policy Type </label>
+            <input type="text" id="policyType" placeholder="Enter Policy Type">
+        </div>
+
+        <div class="form-group">
+            <label> Premium Amount </label>
+            <input type="number" id="amount" placeholder="Enter Premium Amount">
+        </div>
+
+        <div class="form-group">
+            <label> Coverage Term </label>
+            <input type="text" id="coverageTerm" placeholder="Example : 5 Years">
+        </div>
+
+        <div class="form-group">
+            <label> Start Date </label>
+            <input type="date" id="startDate">
+        </div>
+
+        <div class="form-group">
+    <label> Customer ID </label>
+            <input type="number" id="associatedCustomerId" placeholder="Enter Customer ID">
+        </div>
+
+        <div class="button-group">
+            <button onclick="savePolicy()"> Save </button>
+            <button onclick="updatePolicy()"> Update </button>
+            <button onclick="clearForm()"> Clear </button>
+            <button onclick="hideForm()"> Cancel </button>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Policy No.</th>
+            <th>Policy Name</th>
+            <th>Policy Type</th>
+            <th>Premium</th>
+            <th>Coverage Term</th>
+            <th>Start Date</th>
+            <th>Customer ID</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody id="policyTableBody">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/policy.js"></script>
+</body>
+
+</html>

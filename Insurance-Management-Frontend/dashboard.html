@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Insurance Management System</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Insurance Management System</h1>
+        <div class="user-info">
+            <span id="welcomeUser"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="card" onclick="window.location.href='customer.html'">
+            <h2>Customer Management</h2>
+            <p>Add, Update, View and Delete Customers</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='policy.html'">
+            <h2>Policy Management</h2>
+            <p>Manage Insurance Policies</p>
+        </div>
+
+        <div class="card" onclick="window.location.href='lead.html'">
+            <h2>Lead Management</h2>
+            <p>Manage Sales Leads</p>
+        </div>
+    </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Management</title>
+    <link rel="stylesheet" href="../css/lead.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Lead Management</h1>
+    <div>
+        <button onclick="window.location.href='dashboard.html'">Dashboard</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="top-section">
+        <button class="add-btn" onclick="showForm()">Add Lead</button>
+    </div>
+
+    <div class="form-container" id="leadForm">
+
+        <h2 id="formTitle">Add Lead</h2>
+
+        <input type="hidden" id="leadId">
+
+        <div class="form-group">
+            <label>Prospect Name</label>
+            <input type="text" id="prospectName" placeholder="Enter Prospect Name">
+        </div>
+
+        <div class="form-group">
+            <label>Contact Info</label>
+            <input type="text" id="contactInfo" placeholder="Email or Mobile">
+        </div>
+
+        <div class="form-group">
+            <label>Referral Source</label>
+            <input type="text" id="referralSource" placeholder="Facebook, Friend, Website">
+        </div>
+
+        <div class="form-group">
+            <label>Lead Status</label>
+            <select id="leadStatus">
+                <option value="NEW">NEW</option>
+                <option value="CONTACTED">CONTACTED</option>
+                <option value="QUALIFIED">QUALIFIED</option>
+                <option value="CONVERTED">CONVERTED</option>
+                <option value="REJECTED">REJECTED</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Assigned Agent</label>
+            <input type="text" id="assignedAgentName" placeholder="Enter Agent Name">
+        </div>
+
+        <div class="button-group">
+            <button onclick="saveLead()">Save</button>
+            <button onclick="updateLead()">Update</button>
+            <button onclick="clearForm()">Clear</button>
+            <button onclick="hideForm()">Cancel</button>
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Prospect Name</th>
+                <th>Contact Info</th>
+                <th>Referral Source</th>
+                <th>Status</th>
+                <th>Assigned Agent</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="leadTableBody"></tbody>
+
+    </table>
+
+</div>
+
+<script src="../js/auth.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/lead.js"></script>
+
+</body>
+</html>
